@@ -400,7 +400,7 @@ html[lang=en] .ft-logo .ar{display:none}html[lang=en] .ft-logo .en{display:inlin
   .mbar{display:flex;position:fixed;inset:auto 12px 12px 12px;z-index:30;gap:8px;padding:6px;background:var(--bg);border-radius:32px;box-shadow:0 10px 30px rgba(0,0,0,.15);transform:translateY(140%);transition:transform .45s var(--ease)}
   .mbar.show{transform:none}
   .mbar .btn,.hero .ctas .btn{flex:1;height:48px;padding:0 10px;min-width:0;white-space:nowrap}
-  body{padding-bottom:80px}
+  body{padding-bottom:0}
 }
 
 /* coal + fire grounds (hero and finale only, dark) */
@@ -581,6 +581,64 @@ html[dir=ltr] .back-btn svg{transform:scaleX(-1)}
 @media(max-width:640px){.newnote .acts{display:block}.newnote .go{width:100%}}
 .diy-ad .eyebrow{background:none!important;box-shadow:none!important;padding:0!important;color:#D42A1E!important;font-family:var(--fd);font-size:clamp(20px,1.8vw,26px);letter-spacing:0;gap:14px;margin-bottom:18px}
 .diy-ad .eyebrow::before,.diy-ad .eyebrow::after{content:"";width:7px;height:7px;background:#D42A1E;transform:rotate(45deg);border-radius:1px;box-shadow:none}
+/* v7 mobile */
+.mbar{display:none!important}
+.stack{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stack .card h3{font-size:clamp(26px,2.4vw,36px)}
+@media(max-width:1000px){.stack{grid-template-columns:1fr 1fr!important;gap:14px}}
+@media(max-width:640px){
+ .stack{gap:10px;margin-top:28px}
+ .stack .card{border-radius:20px;padding:6px}
+ .stack .card .qf{aspect-ratio:1/1;--r:15px;--cut:12px}
+ .stack .card .tx{padding:10px 6px 6px}
+ .stack .card h3{font-size:19px;margin:0 0 4px;line-height:1.25}
+ .stack .card p{display:none}
+ .stack .card .buy{padding-top:8px;gap:6px;flex-wrap:nowrap}
+ .stack .card .pr{font-size:17px}
+ .stack .card .buy .btn{height:44px;width:44px;padding:0;font-size:0;border-radius:50%;flex:none}
+ .stack .card .buy .btn::before{content:"+";font-size:22px;line-height:1}
+ .mgrp,#diyList{grid-template-columns:1fr 1fr!important;gap:10px}
+ .mgrp .item,#diyList .item{padding:14px 12px 12px!important;border-radius:16px;gap:6px 8px}
+ .mgrp .item h3,#diyList .item h3{font-size:17px!important}
+ .mgrp .item p,#diyList .item p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .mgrp .item .price,#diyList .item .price{font-size:14px}
+ .mgrp .item .tag,#diyList .item .tag{font-size:11px}
+ .newnote{width:auto;max-width:calc(100% - 28px);grid-template-columns:auto auto auto;gap:10px;padding:6px 6px 6px 14px;border-radius:999px;top:72px}
+ .newnote .ph,.newnote span{display:none}
+ .newnote strong{font-size:17px;margin:0;white-space:nowrap}
+ .newnote b{font-size:11px}
+ .newnote>div:nth-child(2){display:flex;flex-direction:column}
+ .newnote .acts{grid-column:auto!important;display:flex!important}
+ .newnote .go{height:40px;padding:0 14px;font-size:13px;width:auto!important;flex:none}
+ .newnote .x{top:-8px;inset-inline-start:-8px;width:26px;height:26px;font-size:15px}
+}
+/* v8 mobile polish */
+.add2 .pl{display:none;width:20px;height:20px}
+@media(max-width:640px){
+ .stack .card .buy .btn{font-size:inherit!important}
+ .stack .card .buy .btn::before{content:none!important}
+ .stack .card .buy .btn span{display:none}
+ .stack .card .buy .btn .pl{display:block}
+ .sec{padding:64px 0}
+ .scene{height:78svh;margin:24px 0}
+ .finale{min-height:78svh!important}
+ .diy-ad{padding:40px 0!important}
+ .newnote b{line-height:1.4;display:block}
+ .newnote strong{line-height:1.3}
+ .ft{grid-template-columns:1fr 1fr!important;gap:28px 20px}
+ .ft>div:first-child{grid-column:1/-1}
+ .visit{padding-top:36px}
+ .vtx .eyebrow{display:block;margin-bottom:12px}
+ .vtx h3{font-size:24px!important;line-height:1.45;margin:0 0 26px!important}
+ .vtx h3 .addr{display:flex;align-items:flex-start;gap:10px}
+ .vtx h3 .addr .pin{flex:none;margin-top:6px}
+ .vtx h3 .addr svg:last-child:not(.pin){display:none}
+ .vcon{gap:16px 16px}
+ .vcon dd{font-size:14px;overflow-wrap:anywhere}
+ .ft-logo .ar{width:58%!important}
+}
+@media(max-width:640px){.newnote>div:nth-child(2){flex-direction:row!important;align-items:baseline;gap:6px}.newnote b{font-size:12px!important}.newnote strong{font-size:16px!important}.newnote{padding:6px 6px 6px 16px!important}}
+@media(max-width:640px){.newnote{display:flex!important;align-items:center;gap:12px;width:max-content!important;white-space:nowrap}.newnote>div:nth-child(2){flex:none}}
 @keyframes flick{0%{opacity:.7}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
 [data-theme=dark] .hd{background:rgba(18,17,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-theme=dark] .cats{background:rgba(18,17,16,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -645,7 +703,7 @@ html[dir=ltr] .back-btn svg{transform:scaleX(-1)}
   <section class="hero" data-enter>
     <div class="hero-media" id="heroMedia">
       <div class="hm-in" id="heroIn"><img class="poster" src="img/hero-poster.jpg" alt="">
-      <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero-loop.webm" type="video/webm"><source src="img/hero-loop.mp4" type="video/mp4"></video></div>
+      <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero-loop.mp4" type="video/mp4"><source src="img/hero-loop.webm" type="video/webm"></video></div>
       <div class="hero-shade" aria-hidden="true"></div>
     </div>
     <div class="wrap hero-top" id="heroTop">
@@ -995,7 +1053,7 @@ cof:["دلّة قهوة سعودية بالهيل والزعفران، مع تم
 
 Object.assign(T.ar,{map_road:"طريق أنس بن مالك",map_open:"افتح في الخرائط",v_eye:"الفرع الرئيسي",v_addr:"طريق أنس بن مالك، حي الملقا، الرياض",v_order:"الطلبات",v_wa:"واتساب",v_mail:"الإيميل",v_ig:"انستقرام",br_has:"فيه",d_serves:"يكفي",d_prep:"التحضير",d_price:"السعر",d_min:"دقيقة",d_more:"التفاصيل",fin_p:"الملقا، الياسمين، والسفارات. توصيل خلال ٤٥ دقيقة أو طاولة تنتظرك.",f_copy2:"© ٢٠٢٦ جمرة"});
 Object.assign(T.en,{map_road:"Anas Bin Malik Rd",map_open:"Open in Maps",v_eye:"Flagship",v_addr:"Anas Bin Malik Road, Al Malqa, Riyadh",v_order:"Orders",v_wa:"WhatsApp",v_mail:"Email",v_ig:"Instagram",br_has:"Has",d_serves:"Serves",d_prep:"Ready in",d_price:"Price",d_min:"min",d_more:"Details",fin_p:"Al Malqa, Al Yasmin and the Diplomatic Quarter. Delivery in 45 minutes, or a table waiting for you.",f_copy2:"© 2026 Jamra"});
-const STACK=[['keb','kebab-embers'],['mix','mixed-grill'],['chp','lamb-chops'],['taw','tawook']];
+const STACK=[['keb','kebab-embers'],['mix','mixed-grill'],['chp','lamb-chops'],['taw','tawook'],['kun','kunafa'],['kit','diy-kit']];
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let L=store.get('jm_lang','ar');
@@ -1015,7 +1073,7 @@ function applyLang(){
   $('#side').setAttribute('aria-label',t('menu'));$('#cart').setAttribute('aria-label',t('basket'));
   setThemeLabel();renderDishes();$$('[data-split]').forEach(split);renderMenu();renderCart();renderSummary();fillTimes();setVidLabel();splitHeat();if(dishK&&!$('#dish').hidden)dishRender();
 }
-function renderDishes(){$('#stack').innerHTML=STACK.map(([k,img])=>{const it=ITEMS[k];return `<article class="card" data-dish="${k}"><div class="qf"><img src="img/${img}.jpg" alt="${it[L]}" loading="lazy"></div><div class="tx"><h3><button class="dish-open">${it[L]}</button></h3><p>${L==='ar'?it.dar:it.den}</p><div class="buy"><span class="pr">${money(it.p)}</span><button class="btn btn-p" data-add2="${k}">${t('addto')}</button></div></div></article>`}).join('');
+function renderDishes(){$('#stack').innerHTML=STACK.map(([k,img])=>{const it=ITEMS[k];return `<article class="card" data-dish="${k}"><div class="qf"><img src="img/${img}.jpg" alt="${it[L]}" loading="lazy"></div><div class="tx"><h3><button class="dish-open">${it[L]}</button></h3><p>${L==='ar'?it.dar:it.den}</p><div class="buy"><span class="pr">${money(it.p)}</span><button class="btn btn-p add2" data-add2="${k}" aria-label="${t('addto')}: ${it[L]}"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span>${t('addto')}</span></button></div></div></article>`}).join('');
   $$('[data-add2]').forEach(b=>b.onclick=()=>add(b.dataset.add2))}
 function split(el){const txt=el.textContent.trim();el.setAttribute('aria-label',txt);el.innerHTML=txt.split(/\s+/).map(w=>`<span class="sw-m" aria-hidden="true"><span class="sw-w">${w}</span></span>`).join(' ')}
 /* dish sheet */
@@ -1150,10 +1208,10 @@ function preloader(){const p=$('#pre');if(!G){p&&p.remove();booted=true;return}
   gsap.timeline({onComplete:()=>{p.remove();booted=true}}).fromTo('#pre svg',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.7,ease:'power3.out'}).fromTo('#preBar',{scaleX:0},{scaleX:1,duration:1,ease:'power2.inOut'},'<.1').to('#pre',{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.1')}
 addEventListener('load',()=>G&&ScrollTrigger.refresh());
 let trT=[];function runTrack(){trT.forEach(clearTimeout);const li=$$('#track li');li.forEach(l=>l.classList.remove('on','now'));li.forEach((l,i)=>trT.push(setTimeout(()=>{li.forEach(x=>x.classList.remove('now'));l.classList.add('on','now')},400+i*2600)))}
-let vidPaused=reduce;
+let vidPaused=false;
 function setVidLabel(){const b=$('#vidBtn');b.innerHTML=`<svg><use href="#i-${vidPaused?'play':'pause'}"/></svg>`;b.setAttribute('aria-label',t(vidPaused?'play':'pause'))}
 $('#vidBtn').onclick=()=>{vidPaused=!vidPaused;const v=$('#heroVid');vidPaused?v.pause():v.play();setVidLabel()};
-if(vidPaused)$('#heroVid').removeAttribute('autoplay');
+{const hv=$('#heroVid');hv.muted=true;hv.defaultMuted=true;hv.setAttribute('muted','');const kick=()=>{if(cur==='home')hv.play().catch(()=>{})};['touchstart','click','scroll'].forEach(e=>addEventListener(e,kick,{once:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})}
 function newNote(){const n=$('#newNote');if(!n||store.get('jm_nn','')==='1')return;const T={ar:{b:'جديدنا',h:'اشوِها في البيت',p:'لحم متبّل ني يوصلك مع الفحم والأسياخ',go:'شوف العدّة'},en:{b:'New at Jamra',h:'Grill it at home',p:'Raw marinated cuts, delivered with charcoal and skewers',go:'See the kit'}}[L];n.querySelectorAll('[data-nn]').forEach(e=>e.textContent=T[e.dataset.nn]);n.querySelector('.x').setAttribute('aria-label',L==='ar'?'إغلاق':'Close');const close=()=>{n.classList.remove('show');store.set('jm_nn','1')};n.querySelector('.x').onclick=close;n.querySelector('.go').addEventListener('click',close);const go=()=>{if(!booted)return setTimeout(go,300);setTimeout(()=>{if(cur!=='diy')n.classList.add('show')},1400)};go()}
 bindNav();applyLang();preloader();route();newNote();
 }
