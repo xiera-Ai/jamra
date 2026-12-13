@@ -639,6 +639,16 @@ html[dir=ltr] .back-btn svg{transform:scaleX(-1)}
 }
 @media(max-width:640px){.newnote>div:nth-child(2){flex-direction:row!important;align-items:baseline;gap:6px}.newnote b{font-size:12px!important}.newnote strong{font-size:16px!important}.newnote{padding:6px 6px 6px 16px!important}}
 @media(max-width:640px){.newnote{display:flex!important;align-items:center;gap:12px;width:max-content!important;white-space:nowrap}.newnote>div:nth-child(2){flex:none}}
+/* v9 perf: no heavy blur while scrolling */
+[data-theme=dark] .hd{background:rgba(18,17,16,.94)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hd.over{background:transparent!important}
+[data-theme=dark] .cats{background:rgba(18,17,16,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.btn-gl,.finale .btn-g{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,17,16,.35)!important}
+.hero-meta span{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(18,17,16,.6)}
+footer .fx .smoke{filter:none!important}
+.fx .smoke i{background:radial-gradient(closest-side,rgba(200,195,190,.07),rgba(200,195,190,.03) 55%,transparent)!important;will-change:transform}
+.scene-media{will-change:clip-path}
+.scene-media img{will-change:auto}
 @keyframes flick{0%{opacity:.7}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
 [data-theme=dark] .hd{background:rgba(18,17,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-theme=dark] .cats{background:rgba(18,17,16,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -703,7 +713,7 @@ html[dir=ltr] .back-btn svg{transform:scaleX(-1)}
   <section class="hero" data-enter>
     <div class="hero-media" id="heroMedia">
       <div class="hm-in" id="heroIn"><img class="poster" src="img/hero-poster.jpg" alt="">
-      <video id="heroVid" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="img/hero-loop.mp4" type="video/mp4"><source src="img/hero-loop.webm" type="video/webm"></video></div>
+      <video id="heroVid" autoplay muted loop playsinline preload="auto" fetchpriority="high" poster="img/hero-poster.jpg" aria-hidden="true"></video><script>(function(){var v=document.getElementById('heroVid');if(!v)return;var m=innerWidth<760;v.muted=true;v.src=m?'img/hero-m.mp4':'img/hero-d.mp4';var p=v.play();if(p&&p.catch)p.catch(function(){});})();</script></div>
       <div class="hero-shade" aria-hidden="true"></div>
     </div>
     <div class="wrap hero-top" id="heroTop">
@@ -1185,7 +1195,7 @@ function bindNav(root=document){$$('a[data-nav]',root).forEach(a=>{if(a._b)retur
 addEventListener('hashchange',route);
 /* ---------- motion (GSAP + ScrollTrigger + Lenis) ---------- */
 const G=window.gsap&&window.ScrollTrigger&&!reduce;let lenis=null;const built={};
-if(G){gsap.registerPlugin(ScrollTrigger);if(window.Lenis){lenis=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:.9});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(x=>lenis.raf(x*1000));gsap.ticker.lagSmoothing(0)}}
+if(G){gsap.registerPlugin(ScrollTrigger);if(window.Lenis&&matchMedia('(pointer:fine)').matches&&!reduce){lenis=new Lenis({lerp:.12,smoothWheel:true,wheelMultiplier:1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(x=>lenis.raf(x*1000));gsap.ticker.lagSmoothing(0)}}
 else document.documentElement.classList.add('rm');
 function wordsIn(root,delay=0){if(!G)return;$$('[data-split]',root).forEach(el=>{const w=$$('.sw-w',el);if(!w.length)return;const inHero=el.closest('.phead,.hero');gsap.fromTo(w,{yPercent:110},{yPercent:0,duration:1.05,ease:'power4.out',stagger:.06,delay:inHero?delay:0,scrollTrigger:inHero?null:{trigger:el,start:'top 88%',once:true}})})}
 function revealIn(root){if(!G)return;$$('[data-reveal]',root).forEach(el=>gsap.fromTo(el,{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%',once:true}}))}
@@ -1193,19 +1203,19 @@ function buildHome(){const mm=gsap.matchMedia();const pad=()=>parseFloat(getComp
   gsap.to('#heroIn',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#heroMedia',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('#heroTop',{y:-60,autoAlpha:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 30%',scrub:true}});
   gsap.fromTo('#stack .card',{y:50,autoAlpha:0},{y:0,autoAlpha:1,duration:1.1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#stack',start:'top 80%',once:true}});
-  gsap.fromTo('#scene .scene-media',{marginLeft:pad(),marginRight:pad(),borderRadius:26},{marginLeft:0,marginRight:0,borderRadius:0,ease:'none',scrollTrigger:{trigger:'#scene',start:'top 85%',end:'top top',scrub:true}});
+  gsap.set('#scene .scene-media',{marginLeft:0,marginRight:0,borderRadius:0});gsap.fromTo('#scene .scene-media',{clipPath:()=>`inset(0 ${pad()}px round 26px)`},{clipPath:'inset(0 0px round 0px)',ease:'none',scrollTrigger:{trigger:'#scene',start:'top 85%',end:'top top',scrub:true}});
   gsap.fromTo('#sceneImg',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'#scene',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.fromTo('#scene .scene-copy > *',{y:50,autoAlpha:0},{y:0,autoAlpha:1,stagger:.1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'#scene',start:'top 40%',once:true}});
 
 }
 function buildFoot(){gsap.fromTo('#ftLogo',{yPercent:35,autoAlpha:.2},{yPercent:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:'#ftLogo',start:'top bottom',end:'bottom bottom',scrub:1}})}
 function motionFor(v){if(!G)return;lenis&&lenis.scrollTo(0,{immediate:true});const root=$(`[data-view="${v}"]`);
-  if(!built[v]){built[v]=1;requestAnimationFrame(()=>{if(v==='home')buildHome();if(!footBuilt){footBuilt=true;buildFoot()}revealIn(root);wordsIn(root,booted?0.15:2.1);ScrollTrigger.refresh()})}
+  if(!built[v]){built[v]=1;requestAnimationFrame(()=>{if(v==='home')buildHome();if(!footBuilt){footBuilt=true;buildFoot()}revealIn(root);wordsIn(root,booted?0.15:0.9);ScrollTrigger.refresh()})}
   else{requestAnimationFrame(()=>ScrollTrigger.refresh());$$('.phead [data-split] .sw-w,.hero [data-split] .sw-w',root).length&&gsap.fromTo($$('.phead [data-split] .sw-w,.hero [data-split] .sw-w',root),{yPercent:110},{yPercent:0,duration:1,ease:'power4.out',stagger:.06,delay:.15})}}
 let booted=false;
 let footBuilt=false;
 function preloader(){const p=$('#pre');if(!G){p&&p.remove();booted=true;return}
-  gsap.timeline({onComplete:()=>{p.remove();booted=true}}).fromTo('#pre svg',{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.7,ease:'power3.out'}).fromTo('#preBar',{scaleX:0},{scaleX:1,duration:1,ease:'power2.inOut'},'<.1').to('#pre',{yPercent:-100,duration:.9,ease:'power4.inOut'},'+=.1')}
+  gsap.timeline({onComplete:()=>{p.remove();booted=true}}).fromTo('#pre svg',{autoAlpha:0,y:10},{autoAlpha:1,y:0,duration:.35,ease:'power3.out'}).fromTo('#preBar',{scaleX:0},{scaleX:1,duration:.45,ease:'power2.inOut'},'<').to('#pre',{autoAlpha:0,duration:.35,ease:'power2.out'})}
 addEventListener('load',()=>G&&ScrollTrigger.refresh());
 let trT=[];function runTrack(){trT.forEach(clearTimeout);const li=$$('#track li');li.forEach(l=>l.classList.remove('on','now'));li.forEach((l,i)=>trT.push(setTimeout(()=>{li.forEach(x=>x.classList.remove('now'));l.classList.add('on','now')},400+i*2600)))}
 let vidPaused=false;
