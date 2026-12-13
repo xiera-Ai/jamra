@@ -22,14 +22,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600&display=swap" rel="stylesheet">
 <style>
+/* Saudi Riyal sign (SAMA glyph, OFL font by Emran Alhaddad) */
+@font-face{font-family:'JRiyal';src:url(riyal.woff2) format('woff2');unicode-range:U+20C1;font-display:block}
+
 :root{
   --char:#161412;--ember:#D42A1E;--flame:#F06A1E;--smoke:#77726D;
   --bg:#ffffff;--soft:#F6F5F3;--ink:#161412;--mute:#6b6661;--line:rgba(22,20,18,.12);--card:#fff;
-  --fd:"Amiri","Cormorant Garamond",serif;--fb:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;--fl:"Cormorant Garamond",serif;
+  --fd:"JRiyal","Amiri","Cormorant Garamond",serif;--fb:"JRiyal","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;--fl:"JRiyal","Cormorant Garamond",serif;
   --ease:cubic-bezier(.22,.8,.2,1);--pad:clamp(20px,4vw,56px);--max:1280px;--cut:44px;--r:26px;
 }
 [data-theme=dark]{--bg:#121110;--soft:#1c1a18;--ink:#F4F3F1;--mute:#a59f98;--line:rgba(244,243,241,.13);--card:#1c1a18}
-html[lang=en]{--fd:"Cormorant Garamond","Amiri",serif;--fb:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+html[lang=en]{--fd:"JRiyal","Cormorant Garamond","Amiri",serif;--fb:"JRiyal","IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s;overflow-x:clip}
@@ -649,6 +652,17 @@ footer .fx .smoke{filter:none!important}
 .fx .smoke i{background:radial-gradient(closest-side,rgba(200,195,190,.07),rgba(200,195,190,.03) 55%,transparent)!important;will-change:transform}
 .scene-media{will-change:clip-path}
 .scene-media img{will-change:auto}
+/* v10 header: burger at start, logo centred */
+.hd{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.hd>.burger{justify-self:start}
+.hd>.brand{justify-self:center;grid-column:2}
+.hd>.tools{justify-self:end;grid-column:3}
+html[dir=rtl] .side{left:auto!important;right:10px!important;transform:translateX(calc(100% + 20px))}
+html[dir=rtl] .cart{right:auto!important;left:10px!important;transform:translateX(calc(-100% - 20px))}
+html[dir=ltr] .side{right:auto!important;left:10px!important;transform:translateX(calc(-100% - 20px))}
+html[dir=ltr] .cart{left:auto!important;right:10px!important;transform:translateX(calc(100% + 20px))}
+body.nav-open .side,body.cart-open .cart{transform:none!important}
+.side{text-align:start}
 @keyframes flick{0%{opacity:.7}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
 [data-theme=dark] .hd{background:rgba(18,17,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-theme=dark] .cats{background:rgba(18,17,16,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -675,12 +689,12 @@ footer .fx .smoke{filter:none!important}
 </svg>
 
 <header class="hd" id="hd">
+  <button class="ib burger" id="navBtn" aria-expanded="false" aria-controls="side"><i></i><i></i><i></i><b></b></button>
   <a href="#/" class="brand" data-nav aria-label="جمرة"><svg class="ar" viewBox="0 0 650 295"><use href="#lg-ar" width="650" height="295"/></svg><span class="wm en" aria-hidden="true">ȷamra<i></i></span></a>
   <div class="tools">
     <button class="ib lang" id="langBtn">EN</button>
     
     <button class="ib basket" id="cartBtn"><svg><use href="#i-basket"/></svg><span class="count" id="cnt" hidden>0</span></button>
-    <button class="ib burger" id="navBtn" aria-expanded="false" aria-controls="side"><i></i><i></i><i></i><b></b></button>
   </div>
 </header>
 
@@ -804,7 +818,7 @@ footer .fx .smoke{filter:none!important}
             <label class="pay"><input type="radio" name="pay" value="mada" checked><span><i>mada</i><em data-t="p_mada" style="font-style:normal">مدى</em></span></label>
             <label class="pay"><input type="radio" name="pay" value="card"><span><i>VISA</i><em data-t="p_card" style="font-style:normal">بطاقة ائتمانية</em></span></label>
             <label class="pay"><input type="radio" name="pay" value="apple"><span><i></i>Apple Pay</span></label>
-            <label class="pay"><input type="radio" name="pay" value="cash"><span><i>SAR</i><em data-t="p_cash" style="font-style:normal">كاش عند الاستلام</em></span></label>
+            <label class="pay"><input type="radio" name="pay" value="cash"><span><i>⃁</i><em data-t="p_cash" style="font-style:normal">كاش عند الاستلام</em></span></label>
           </div>
           <div id="cardF" style="display:grid;gap:16px">
             <label><span data-t="f_card">رقم البطاقة</span><input name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19"><span class="err"></span></label>
@@ -964,13 +978,13 @@ br_eye:"٣ فروع في الرياض",br1_tag:"الفرع الرئيسي",br1_d
 s_h:"من حوش البيت إلى الملقا",s1_h:"الحوش",s1_p:"كل خميس، أبو فهد يشعل فحم السمر في حوش بيته في حي العليا، ويجتمع الجيران على كبابه. ما كان عنده مطعم، كان عنده منقل وتتبيلة يرفض يقول مكوّناتها.",s2_h:"الابن",s2_p:"فهد تعلّم من أبوه إن الجمر أهم من اللحم: لا تشوي على لهب، انتظر الجمرة تحمرّ. بعد سنين في وظيفة مكتبية، قرر يفتح محل صغير بست طاولات.",s3_h:"جمرة",s3_p:"سمّاها \"جمرة\" على اسم أول درس تعلّمه. الغنم يجي من مزرعة في القصيم نتعامل معها من ٢٠١٩، يوصل كل صبح الساعة ٧ ويتتبّل قبل الظهر.",s_q:"فهد لسه يوقف عند المنقل كل خميس.",s_qs:"جمرة الملقا، كل خميس من ٨ المسا",
 f_about:"مشويات على فحم السمر في الرياض، من ٢٠١٩.",f_pages:"الصفحات",f_hours:"المواعيد",f_h:"يوميًا ١ الظهر – ١ بعد نص الليل",f_contact:"تواصل",f_copy:"© ٢٠٢٦ جمرة. مشروع تجريبي من Xiera.",
 a_mixed:"مشكل جمرة على صينية سوداء",a_chops:"ريش غنم مشوية",a_tawook:"أسياخ شيش طاووق",a_embers:"جمر فحم السمر",a_room:"الصالة الخاصة مجهزة لمناسبة",a_facade:"واجهة فرع جمرة في الليل",a_yard:"منقل فحم في حوش بيت قديم",a_marinate:"يدين تتبّل قطع اللحم",a_interior:"صالة جمرة من جوه",
-cur:"ر.س",empty:"سلتك فاضية. الجمر بانتظارك.",browse:"تصفّح المنيو",sub:"المجموع",delv:"التوصيل",total:"الإجمالي",checkout:"كمّل الطلب",added:"انضاف للسلة",pay:"ادفع",req:"هذا الحقل مطلوب",badmob:"اكتب رقم جوال يبدأ بـ05 ومن ١٠ أرقام",badcard:"تأكد من رقم البطاقة",badexp:"اكتب التاريخ بالشكل MM/YY",badcvv:"٣ أرقام",confirm:"أكّد الحجز",yours:"طلبك",lang:"Switch to English",dark:"الوضع الغامق",light:"الوضع الفاتح",menu:"القائمة",close:"إغلاق",basket:"السلة",pause:"إيقاف الفيديو",play:"تشغيل الفيديو",best:"الأكثر طلبًا",hot:"حار",new:"جديد",addto:"أضف للسلة",
+cur:"⃁",empty:"سلتك فاضية. الجمر بانتظارك.",browse:"تصفّح المنيو",sub:"المجموع",delv:"التوصيل",total:"الإجمالي",checkout:"كمّل الطلب",added:"انضاف للسلة",pay:"ادفع",req:"هذا الحقل مطلوب",badmob:"اكتب رقم جوال يبدأ بـ05 ومن ١٠ أرقام",badcard:"تأكد من رقم البطاقة",badexp:"اكتب التاريخ بالشكل MM/YY",badcvv:"٣ أرقام",confirm:"أكّد الحجز",yours:"طلبك",lang:"Switch to English",dark:"الوضع الغامق",light:"الوضع الفاتح",menu:"القائمة",close:"إغلاق",basket:"السلة",pause:"إيقاف الفيديو",play:"تشغيل الفيديو",best:"الأكثر طلبًا",hot:"حار",new:"جديد",addto:"أضف للسلة",
 title:"جمرة · مشويات على الفحم في الرياض"},
 en:{n_diy:"Grill at home",diy_eye:"Grill at home",diy_h:"We marinate, you light the coals",diy_p:"The same Jamra meat and marinade, delivered raw and chilled with a box of samar charcoal and skewers. Light up and grill in your own backyard.",diy_s1:"Pick",diy_s1p:"A full kit for four, or kebab, tawook, chops and tikka by the kilo.",diy_s2:"Delivered chilled",diy_s2p:"In an insulated black box within 45 minutes, with charcoal, skewers and a fire starter.",diy_s3:"Light and grill",diy_s3p:"Wait until the coals glow red with no flame, then grill the skewers 10 to 12 minutes, turning them.",diy_list:"Order your kit",diy_note:"Keep the meat in the fridge and grill it within two days of delivery.",g_diy:"Raw marinated meat with charcoal and skewers, grilled by you",skip:"Skip to content",n_home:"Home",n_menu:"Menu",n_book:"Book",n_br:"Branches",n_story:"Our Story",peek_t:"The coals are lit from noon",peek_d:"Open daily, 1 PM to 1 AM",cart_t:"Your basket",
 h_eye:"Al Malqa, Riyadh",h_h1:"Charcoal grill in the heart of Riyadh",h_p:"Fresh local meat, marinated since morning and grilled over samar charcoal in front of you.",order:"Order now",book:"Book a table",h_m1:"Open daily 1 PM – 1 AM",h_m2:"Delivery in 45 minutes",
 t_eye:"From the menu",t_h:"Most ordered",full_menu:"Full menu",d_mixed:"Jamra mixed grill",d_chops:"Lamb chops",d_tawook:"Shish tawook",c_eye:"The charcoal",c_h:"Order it raw, grill it at home",c_p:"Jamra meat, marinated and chilled, with a box of samar charcoal, skewers and a fire starter. Delivered in 45 minutes, the rest is up to you.",c_eye:"New at Jamra: grill at home",c_more:"How it works",c_l:"Read our story",
 g_eye:"Jamra",g_h:"Visit, book, or get to know us",g_book:"A family table or a private room for 20",g_br:"Al Malqa, Al Yasmin and the Diplomatic Quarter",g_story:"From a backyard in Al Olaya, 1998",g_go:"Open page",close_h:"The coals are ready.",
-m_eye:"28 dishes",m_p:"Prices in SAR, VAT included. Add to your basket for delivery or branch pickup.",
+m_eye:"28 dishes",m_p:"Prices in Saudi riyals, VAT included. Add to your basket for delivery or branch pickup.",
 co_eye:"Order",co_h:"Finish your order",co_s1:"Pickup or delivery",co_s2:"Payment",co_l1:"How would you like it?",co_del:"Delivery",co_pick:"Pick up at a branch",f_name:"Name",f_mob:"Mobile",f_addr:"District and street",f_branch:"Branch",br1:"Jamra Al Malqa",br2:"Jamra Al Yasmin",br3:"Jamra Diplomatic Quarter",co_now:"ASAP (45 min)",co_later:"Schedule",co_l2:"Payment method",p_mada:"mada",p_card:"Credit card",p_cash:"Cash on delivery",f_card:"Card number",f_exp:"Expiry",demo:"Demo site, no real payment. Any 16-digit number works.",back:"Back",next:"Next",
 tr_h:"Your order is on the coals!",tr_no:"Order",tr_p:"We'll let you know when it leaves the branch.",tr1:"Order received",tr2:"On the grill",tr3:"On the way",tr4:"Delivered. Enjoy",tr_home:"Back to home",
 b_h:"Book your table before the coals run out",b_s1:"Date",b_s2:"Guests",b_s3:"Your details",b_l1:"Branch and time",f_date:"Date",f_time:"Time",b_l2:"How many, and where would you like to sit?",f_guests:"Guests",s_fam:"Family section",s_hall:"Main hall",s_out:"Outdoor",s_priv:"Private room",b_l3:"Your details",f_occ:"Occasion (optional)",o0:"None",o1:"Birthday",o2:"Business meeting",o3:"Family gathering",f_note:"Note",b_big:"A bigger occasion?",b_bigp:"For more than 20 guests or catering, request a quote and we'll reply within a day.",b_quote:"Request a quote",b_ok:"Booked!",b_no:"Reservation",b_rem:"We'll remind you 2 hours before.",b_peek:"See the menu before you come",
@@ -978,7 +992,7 @@ br_eye:"3 branches in Riyadh",br1_tag:"Flagship",br1_d:"Al Malqa, north Riyadh",
 s_h:"From a backyard to Al Malqa",s1_h:"The backyard",s1_p:"Every Thursday, Abu Fahad lit samar charcoal in his backyard in Al Olaya, and the neighbours came for his kebab. He had no restaurant, just a grill and a marinade he never explained.",s2_h:"The son",s2_p:"Fahad learned from his father that the ember matters more than the meat: never grill over flame, wait for the coal to glow red. After years in an office job, he opened a small place with six tables.",s3_h:"Jamra",s3_p:"He named it Jamra, after the first lesson he learned. Our lamb comes from a Qassim farm we've worked with since 2019, delivered at 7 every morning and marinated before noon.",s_q:"Fahad still mans the grill every Thursday.",s_qs:"Jamra Al Malqa, Thursdays from 8 PM",
 f_about:"Samar-charcoal grill in Riyadh, since 2019.",f_pages:"Pages",f_hours:"Hours",f_h:"Daily 1 PM – 1 AM",f_contact:"Contact",f_copy:"© 2026 Jamra. A concept project by Xiera.",
 a_mixed:"Jamra mixed grill on a black tray",a_chops:"Grilled lamb chops",a_tawook:"Shish tawook skewers",a_embers:"Glowing samar charcoal",a_room:"Private room set for an occasion",a_facade:"Jamra branch at night",a_yard:"A charcoal grill in an old backyard",a_marinate:"Hands marinating lamb",a_interior:"Inside Jamra",
-cur:"SAR",empty:"Your basket is empty. The coals are waiting.",browse:"Browse the menu",sub:"Subtotal",delv:"Delivery",total:"Total",checkout:"Checkout",added:"Added to basket",pay:"Pay",req:"This field is required",badmob:"Enter a 10-digit mobile starting with 05",badcard:"Check the card number",badexp:"Use MM/YY",badcvv:"3 digits",confirm:"Confirm booking",yours:"Your order",lang:"التبديل للعربية",dark:"Dark mode",light:"Light mode",menu:"Menu",close:"Close",basket:"Basket",pause:"Pause video",play:"Play video",best:"Popular",hot:"Spicy",new:"New",addto:"Add to basket",
+cur:"⃁",empty:"Your basket is empty. The coals are waiting.",browse:"Browse the menu",sub:"Subtotal",delv:"Delivery",total:"Total",checkout:"Checkout",added:"Added to basket",pay:"Pay",req:"This field is required",badmob:"Enter a 10-digit mobile starting with 05",badcard:"Check the card number",badexp:"Use MM/YY",badcvv:"3 digits",confirm:"Confirm booking",yours:"Your order",lang:"التبديل للعربية",dark:"Dark mode",light:"Light mode",menu:"Menu",close:"Close",basket:"Basket",pause:"Pause video",play:"Play video",best:"Popular",hot:"Spicy",new:"New",addto:"Add to basket",
 title:"Jamra · Charcoal grill in Riyadh"}};
 const MENU=[
 {id:"st",ar:"المقبلات",en:"Starters",items:[
