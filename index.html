@@ -704,6 +704,15 @@ body.nav-open .newnote,body.cart-open .newnote{opacity:0;pointer-events:none}
 #bkForm .chip input,#coForm .chip input,#coForm .pay input{position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;min-width:0!important;clip-path:inset(50%);border:0!important;padding:0!important}
 #bkForm .err:empty{min-height:0;display:none}
 html[dir=rtl] #bkSteps li::before{content:counter(st,arabic-indic)}
+/* v13 iOS: native date field stays inside its box; steady hero buttons on touch */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;width:100%;text-align:start;line-height:52px}
+input[type=date]::-webkit-date-and-time-value{text-align:start;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{margin:0}
+#bkForm label{min-width:0;max-width:100%}
+@media (pointer:coarse){#heroTop .ctas,#heroTop .btn{will-change:auto}#heroTop{visibility:visible}}
+/* touch: hero copy fades on the compositor (CSS scroll timeline), no JS per frame; static where unsupported */
+@supports (animation-timeline: scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){#heroTop{animation:heroOut linear both;animation-timeline:scroll(root block);animation-range:0 70svh}}}
+@keyframes heroOut{to{transform:translate3d(0,-60px,0);opacity:0}}
 @keyframes flick{0%{opacity:.7}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
 [data-theme=dark] .hd{background:rgba(18,17,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-theme=dark] .cats{background:rgba(18,17,16,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -1255,8 +1264,8 @@ else document.documentElement.classList.add('rm');
 function wordsIn(root,delay=0){if(!G)return;$$('[data-split]',root).forEach(el=>{const w=$$('.sw-w',el);if(!w.length)return;const inHero=el.closest('.phead,.hero');gsap.fromTo(w,{yPercent:110},{yPercent:0,duration:1.05,ease:'power4.out',stagger:.06,delay:inHero?delay:0,scrollTrigger:inHero?null:{trigger:el,start:'top 88%',once:true}})})}
 function revealIn(root){if(!G)return;$$('[data-reveal]',root).forEach(el=>gsap.fromTo(el,{y:40,autoAlpha:0},{y:0,autoAlpha:1,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 86%',once:true}}))}
 function buildHome(){const mm=gsap.matchMedia();const pad=()=>parseFloat(getComputedStyle($('.wrap')).paddingLeft);
-  gsap.to('#heroIn',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#heroMedia',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('#heroTop',{y:-60,autoAlpha:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 30%',scrub:true}});
+  if(!matchMedia('(pointer:coarse)').matches)gsap.to('#heroIn',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#heroMedia',start:'top top',end:'bottom top',scrub:true}});
+  if(!matchMedia('(pointer:coarse)').matches)gsap.to('#heroTop',{y:-60,autoAlpha:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom 30%',scrub:true}});
   gsap.fromTo('#stack .card',{y:50,autoAlpha:0},{y:0,autoAlpha:1,duration:1.1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#stack',start:'top 80%',once:true}});
   gsap.set('#scene .scene-media',{marginLeft:0,marginRight:0,borderRadius:0});gsap.fromTo('#scene .scene-media',{clipPath:()=>`inset(0 ${pad()}px round 26px)`},{clipPath:'inset(0 0px round 0px)',ease:'none',scrollTrigger:{trigger:'#scene',start:'top 85%',end:'top top',scrub:true}});
   gsap.fromTo('#sceneImg',{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:'#scene',start:'top bottom',end:'bottom top',scrub:true}});
