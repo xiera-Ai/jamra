@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-type="place" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جمرة · مشويات على الفحم في الرياض</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="جمرة">
@@ -713,6 +713,25 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 /* touch: hero copy fades on the compositor (CSS scroll timeline), no JS per frame; static where unsupported */
 @supports (animation-timeline: scroll()){@media (pointer:coarse) and (prefers-reduced-motion:no-preference){#heroTop{animation:heroOut linear both;animation-timeline:scroll(root block);animation-range:0 70svh}}}
 @keyframes heroOut{to{transform:translate3d(0,-60px,0);opacity:0}}
+/* v14 dish sheet: clean layout on iPhone */
+#dish .dish-short-hide,#dishShort{display:none}
+#dishAdd{display:inline-flex;align-items:center;justify-content:center;gap:14px}
+#dishAdd .sep{width:1px;height:18px;background:currentColor;opacity:.35;flex:none}
+#dishAdd .amt{unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.dish-ph{clip-path:none!important;border-radius:22px}
+.dish-tx .tg:empty{display:none}
+@media(max-width:900px){
+ .dish-in{display:flex!important;flex-direction:column;gap:0}
+ .dish-ph{flex:none;width:100%;height:min(54vw,300px)!important;aspect-ratio:auto!important;min-height:0!important}
+ .dish-tx{padding:18px 8px 8px}
+ .dish-tx h2{margin-top:2px}
+}
+@media(max-width:640px){
+ .dish-in{padding:12px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 160px 0 0 #F4F3F1}
+ .dish-bg{bottom:-160px}
+ .dish-tx h2{font-size:38px;line-height:1.2;margin-bottom:6px}
+ .dish-tx .long{margin-top:4px;line-height:1.65;font-size:16px}
+}
 @keyframes flick{0%{opacity:.7}35%{opacity:1}60%{opacity:.82}100%{opacity:.95}}
 [data-theme=dark] .hd{background:rgba(18,17,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-theme=dark] .cats{background:rgba(18,17,16,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -1080,7 +1099,7 @@ const MENU=[
 ["tea","شاي على الجمر","Ember tea","شاي أحمر بالهيل على الفحم","Cardamom tea brewed over coals",12],
 ["cof","قهوة سعودية","Saudi coffee","دلّة للطاولة مع تمر","A dallah for the table, with dates",25]]},
 {id:"diy",ar:"اشوِها في البيت",en:"Grill at home",items:[
-["kit","عدّة جمرة للبيت","Jamra home grill kit","كباب وطاووق وريش متبّلة نية، مع فحم سمر وأسياخ. تكفي ٤","Raw marinated kebab, tawook and chops with samar charcoal and skewers. Serves 4",249,"best","diy-kit"],
+["kit","عدّة جمرة للبيت","Jamra home grill kit","كباب وطاووق وريش متبّلة نية، مع فحم سمر وأسياخ","Raw marinated kebab, tawook and chops with samar charcoal and skewers",249,"best","diy-kit"],
 ["rkb","كباب متبّل ني (١ كغ)","Raw marinated kebab (1 kg)","مفروم يدويًا ومشكّل على الأسياخ، جاهز للجمر","Hand-minced and shaped on skewers, ready for the coals",95],
 ["rtw","طاووق متبّل ني (١ كغ)","Raw marinated tawook (1 kg)","صدر دجاج بتتبيلة الثوم والليمون","Chicken breast in our garlic and lemon marinade",72],
 ["rch","ريش غنم متبّلة نية (١ كغ)","Raw marinated lamb chops (1 kg)","ريش بلدي بملح خشن وبهارات جمرة","Local chops with coarse salt and Jamra spices",159],
@@ -1102,26 +1121,26 @@ muh:["فلفل أحمر مشوي مع جوز محمّص ودبس رمان وكم
 fat:["خس وطماطم وخيار وفجل ونعناع، مع خبز محمّص على الجمر وصوص السماق والليمون.","Lettuce, tomato, cucumber, radish and mint with ember-toasted bread and a sumac lemon dressing.","شخصين","2 people",8],
 tab:["بقدونس مفروم ناعم مع برغل وطماطم وبصل أخضر، بالليمون وزيت الزيتون.","Finely chopped parsley with bulgur, tomato and spring onion, dressed with lemon and olive oil.","شخصين","2 people",8],
 kib:["٤ حبات كبة محشية لحم وصنوبر، تنشوي على الفحم بدل القلي، وتجي مع لبن بالنعناع.","Four kibbeh filled with lamb and pine nuts, grilled over charcoal instead of fried, served with mint yoghurt.","شخص أو شخصين","1–2 people",15],
-keb:["لحم غنم بلدي مفروم يدويًا مع بصل وبقدونس وبهارات جمرة، على أسياخ عريضة فوق جمر السمر. يجي مع بصل مشوي وطماطم وخبز.","Hand-minced local lamb with onion, parsley and Jamra spices on wide skewers over samar coals. Served with grilled onion, tomato and bread.","شخص","1 person",20],
-ale:["نفس كباب جمرة مع فلفل حلبي حار وبقدونس. حار بشكل واضح.","Our Jamra kebab with hot Aleppo pepper and parsley. Properly spicy.","شخص","1 person",20],
-taw:["صدر دجاج متبّل بالثوم والليمون واللبن من الليلة اللي قبل، يجي مع ثومية وبطاطا.","Chicken breast marinated overnight in garlic, lemon and yoghurt, served with toum and potatoes.","شخص","1 person",18],
-tik:["قطع من فخذ الغنم متبّلة ١٨ ساعة، تنشوي على نار هادية لين تصير طرية من جوه.","Lamb leg pieces marinated for 18 hours and grilled on gentle heat until tender inside.","شخص","1 person",22],
-chp:["٤ ريش غنم بلدي، ملح خشن وفلفل أسود بس، ونشويها على الجمر حسب ما تبيها.","Four local lamb chops with only coarse salt and black pepper, grilled over embers to your liking.","شخص","1 person",20],
-chk:["نص دجاجة متبّلة ببهارات البيت، تنشوي ببطء على الفحم، تجي مع ثومية ومخلل.","Half a chicken in house spices, slow-grilled over charcoal, with toum and pickles.","شخص","1 person",30],
-kof:["كفتة لحم مشوية تتغطى بصوص الطحينة وتدخل الفرن دقايق، مع صنوبر محمّص.","Grilled lamb kofta covered in tahini sauce and finished in the oven, with toasted pine nuts.","شخص","1 person",22],
-prw:["روبيان جامبو على الجمر مع زبدة بالثوم والليمون والكزبرة.","Jumbo prawns over the coals with garlic, lemon and coriander butter.","شخص","1 person",15],
+keb:["لحم غنم بلدي مفروم يدويًا مع بصل وبقدونس وبهارات جمرة، على أسياخ عريضة فوق جمر السمر. يجي مع بصل مشوي وطماطم وخبز.","Hand-minced local lamb with onion, parsley and Jamra spices on wide skewers over samar coals. Served with grilled onion, tomato and bread.","شخص واحد","1 person",20],
+ale:["نفس كباب جمرة مع فلفل حلبي حار وبقدونس. حار بشكل واضح.","Our Jamra kebab with hot Aleppo pepper and parsley. Properly spicy.","شخص واحد","1 person",20],
+taw:["صدر دجاج متبّل بالثوم والليمون واللبن من الليلة اللي قبل، يجي مع ثومية وبطاطا.","Chicken breast marinated overnight in garlic, lemon and yoghurt, served with toum and potatoes.","شخص واحد","1 person",18],
+tik:["قطع من فخذ الغنم متبّلة ١٨ ساعة، تنشوي على نار هادية لين تصير طرية من جوه.","Lamb leg pieces marinated for 18 hours and grilled on gentle heat until tender inside.","شخص واحد","1 person",22],
+chp:["٤ ريش غنم بلدي، ملح خشن وفلفل أسود بس، ونشويها على الجمر حسب ما تبيها.","Four local lamb chops with only coarse salt and black pepper, grilled over embers to your liking.","شخص واحد","1 person",20],
+chk:["نص دجاجة متبّلة ببهارات البيت، تنشوي ببطء على الفحم، تجي مع ثومية ومخلل.","Half a chicken in house spices, slow-grilled over charcoal, with toum and pickles.","شخص واحد","1 person",30],
+kof:["كفتة لحم مشوية تتغطى بصوص الطحينة وتدخل الفرن دقايق، مع صنوبر محمّص.","Grilled lamb kofta covered in tahini sauce and finished in the oven, with toasted pine nuts.","شخص واحد","1 person",22],
+prw:["روبيان جامبو على الجمر مع زبدة بالثوم والليمون والكزبرة.","Jumbo prawns over the coals with garlic, lemon and coriander butter.","شخص واحد","1 person",15],
 mix:["كباب جمرة، شيش طاووق، أوصال، وريش غنم على صينية وحدة، مع خبز التنور وحمص ومتبل وخضار مشوية.","Jamra kebab, shish tawook, lamb tikka and chops on one tray, with tannour bread, hummus, mutabbal and grilled vegetables.","شخصين","2 people",30],
 fam:["٢ كيلو مشاوي مشكّلة مع أرز بالشعيرية و٤ مقبلات من اختيارك وخبز. مناسب للعزايم.","2 kg of mixed grill with vermicelli rice, 4 starters of your choice and bread. Made for gatherings.","٤–٥ أشخاص","4–5 people",40],
 tray:["دجاجتين على الفحم مقطّعة، فوق أرز بالبهارات، مع ثومية وسلطة.","Two charcoal chickens, cut and laid over spiced rice, with toum and salad.","٣–٤ أشخاص","3–4 people",35],
-ric:["أرز بسمتي أبيض مع شعيرية محمّرة بالسمن.","Basmati rice with vermicelli toasted in ghee.","شخص","1 person",5],
-pot:["بطاطا مقطّعة تنشوي على الفحم مع كمّون وليمون وكزبرة.","Potatoes grilled over charcoal with cumin, lemon and coriander.","شخص","1 person",12],
-veg:["طماطم وفلفل وبصل على أسياخ فوق الجمر.","Tomato, pepper and onion on skewers over the coals.","شخص","1 person",10],
-brd:["خبز طازج من التنور، يطلع سخن مع كل طلب.","Fresh tannour bread, baked hot with every order.","شخص","1 person",5],
+ric:["أرز بسمتي أبيض مع شعيرية محمّرة بالسمن.","Basmati rice with vermicelli toasted in ghee.","شخص واحد","1 person",5],
+pot:["بطاطا مقطّعة تنشوي على الفحم مع كمّون وليمون وكزبرة.","Potatoes grilled over charcoal with cumin, lemon and coriander.","شخص واحد","1 person",12],
+veg:["طماطم وفلفل وبصل على أسياخ فوق الجمر.","Tomato, pepper and onion on skewers over the coals.","شخص واحد","1 person",10],
+brd:["خبز طازج من التنور، يطلع سخن مع كل طلب.","Fresh tannour bread, baked hot with every order.","شخص واحد","1 person",5],
 kun:["كنافة ناعمة بالقشطة تطلع من الفرن سخنة، بالقطر والفستق الحلبي.","Fine kunafa with cream, hot from the oven, with syrup and pistachio.","شخصين","2 people",15],
-uma:["رقائق عجين بالحليب والقشطة والمكسّرات، تتحمّر في الفرن.","Pastry baked with milk, cream and nuts until golden.","شخص","1 person",15],
+uma:["رقائق عجين بالحليب والقشطة والمكسّرات، تتحمّر في الفرن.","Pastry baked with milk, cream and nuts until golden.","شخص واحد","1 person",15],
 dat:["تمر خلاص على الجمر لين يتكرمل، مع طحينة ودبس تمر.","Khalas dates warmed on the coals until they caramelise, with tahini and date molasses.","شخصين","2 people",8],
-lem:["ليمون طازج مع نعناع وثلج.","Fresh lemon with mint and ice.","شخص","1 person",3],
-ayr:["لبن بارد مخفوق مع رشة ملح.","Chilled whipped yoghurt with a pinch of salt.","شخص","1 person",2],
+lem:["ليمون طازج مع نعناع وثلج.","Fresh lemon with mint and ice.","شخص واحد","1 person",3],
+ayr:["لبن بارد مخفوق مع رشة ملح.","Chilled whipped yoghurt with a pinch of salt.","شخص واحد","1 person",2],
 tea:["شاي أحمر بالهيل، يتخدّر على الفحم في براد نحاس.","Black tea with cardamom, brewed over the coals in a copper pot.","٢–٣ أشخاص","2–3 people",8],
 cof:["دلّة قهوة سعودية بالهيل والزعفران، مع تمر.","A dallah of Saudi coffee with cardamom and saffron, served with dates.","٣–٤ أشخاص","3–4 people",8]};
 
@@ -1152,7 +1171,7 @@ function renderDishes(){$('#stack').innerHTML=STACK.map(([k,img])=>{const it=ITE
 function split(el){const txt=el.textContent.trim();el.setAttribute('aria-label',txt);el.innerHTML=txt.split(/\s+/).map(w=>`<span class="sw-m" aria-hidden="true"><span class="sw-w">${w}</span></span>`).join(' ')}
 /* dish sheet */
 let dishK=null,dishQ=1,dishFrom=null;
-function dishRender(){const it=ITEMS[dishK],d=DET[dishK];$('#dishTag').textContent=it.tag?t(it.tag):'';$('#dishName').textContent=it[L];$('#dishShort').textContent=L==='ar'?it.dar:it.den;$('#dishLong').textContent=L==='ar'?d[0]:d[1];$('#dishServes').textContent=L==='ar'?d[2]:d[3];$('#dishPrep').textContent=`${num(d[4])} ${t('d_min')}`;$('#dishPrice').textContent=money(it.p);$('#dq').textContent=num(dishQ);$('#dishAdd').textContent=`${t('addto')} · ${money(it.p*dishQ)}`;
+function dishRender(){const it=ITEMS[dishK],d=DET[dishK];$('#dishTag').textContent=it.tag?t(it.tag):'';$('#dishName').textContent=it[L];$('#dishShort').textContent=L==='ar'?it.dar:it.den;$('#dishLong').textContent=L==='ar'?d[0]:d[1];$('#dishServes').textContent=L==='ar'?d[2]:d[3];$('#dishPrep').textContent=`${num(d[4])} ${t('d_min')}`;$('#dishPrice').textContent=money(it.p);$('#dq').textContent=num(dishQ);$('#dishAdd').innerHTML=`<span>${t('addto')}</span><i class="sep" aria-hidden="true"></i><span class="amt">${money(it.p*dishQ)}</span>`;
   const m=$('#dishMedia');m.innerHTML=it.img?`<img src="img/${it.img}.jpg" alt="${it[L]}">`:`<div class="type" aria-hidden="true">${it[L].split(' ')[0]}</div>`}
 function openDish(k,from){dishK=k;dishQ=1;dishFrom=from||document.activeElement;dishRender();const el=$('#dish');el.hidden=false;document.body.style.overflow='hidden';lenis&&lenis.stop();
   if(G){gsap.fromTo('#dish .dish-bg',{autoAlpha:0},{autoAlpha:1,duration:.4});gsap.fromTo('#dishIn',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,ease:'power4.out'});gsap.fromTo('#dishMedia',{clipPath:'inset(100% 0 0 0 round 22px)'},{clipPath:'inset(0% 0 0 0 round 22px)',duration:1,ease:'power4.out',delay:.1,clearProps:'clipPath'});gsap.fromTo('#dishIn .dish-tx > *',{y:24,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.05,ease:'power3.out',delay:.15})}
